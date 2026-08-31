@@ -1,11 +1,11 @@
 # SKYTRAVEL - LARAVEL TICKET RESERVATION SYSTEM
-# ✈️ SkyTravel - Laravel Ticket Reservation System
+#  SkyTravel - Laravel Ticket Reservation System
 
 **SkyTravel** adalah platform reservasi tiket penerbangan *enterprise-grade* yang dibangun menggunakan arsitektur *monolith* modular dengan kerangka kerja **Laravel**. Sistem ini dirancang dengan fokus pada performa tinggi, integritas data, dan pengalaman pengguna memukau bergaya antarmuka SaaS modern.
 
 ##  Highlight & Fitur Utama
 
-### 🚀 Core Engine & Architecture
+###  Core Engine & Architecture
 *   **Modern Tech Stack:** Dibangun di atas **Laravel (PHP 8.2+)** untuk *backend* yang tangguh dan **Tailwind CSS + Alpine.js** untuk antarmuka *frontend* yang dinamis dan responsif.
 *   **Modular Monolith Design:** Kode menstrukturkan pemisahan logika yang jelas menggunakan implementasi pola arsitektur MVC (Model-View-Controller) tingkat lanjut.
 *   **Data Integrity & State Management:** Menggunakan **PHP 8.1+ Enums** (contoh: `TransactionStatus`) untuk manajemen transisi status yang kuat dan pemrosesan yang dipastikan tipe datanya *(type-safe)*.
@@ -172,8 +172,8 @@ Di bawah adalah panduan langkah demi langkah penggunaan CLI/Terminal untuk mende
 
 1. **Persiapan (Clone Repository)**
 ```bash
-git clone https://github.com/repository-anda/sky-travel.git
-cd sky-travel
+git clone https://github.com/repository-anda/skytravel.git
+cd skytravel
 ```
 
 2. **Instalasi Framework dan Vendor Dependencies PHP**
