@@ -1,9 +1,29 @@
 # SKYTRAVEL - LARAVEL TICKET RESERVATION SYSTEM
+# ✈️ SkyTravel - Laravel Ticket Reservation System
 
-Dokumentasi Arsitektur Perangkat Lunak dan Panduan Pengembang
-Versi: 1.0.0
+**SkyTravel** adalah platform reservasi tiket penerbangan *enterprise-grade* yang dibangun menggunakan arsitektur *monolith* modular dengan kerangka kerja **Laravel**. Sistem ini dirancang dengan fokus pada performa tinggi, integritas data, dan pengalaman pengguna memukau bergaya antarmuka SaaS modern.
+
+##  Highlight & Fitur Utama
+
+### 🚀 Core Engine & Architecture
+*   **Modern Tech Stack:** Dibangun di atas **Laravel (PHP 8.2+)** untuk *backend* yang tangguh dan **Tailwind CSS + Alpine.js** untuk antarmuka *frontend* yang dinamis dan responsif.
+*   **Modular Monolith Design:** Kode menstrukturkan pemisahan logika yang jelas menggunakan implementasi pola arsitektur MVC (Model-View-Controller) tingkat lanjut.
+*   **Data Integrity & State Management:** Menggunakan **PHP 8.1+ Enums** (contoh: `TransactionStatus`) untuk manajemen transisi status yang kuat dan pemrosesan yang dipastikan tipe datanya *(type-safe)*.
+
+###  Enterprise-Grade Transaction 
+*   **ACID-Compliant Booking Engine:** Sistem pemesanan dirancang untuk menghindari *overselling* tiket menggunakan antrean pemrosesan transaksi yang aman pada level basis data.
+*   **Automated E-Ticket Generation:** Dukungan *server-side rendering* untuk secara otomatis mencetak hasil pemesanan (E-Ticket) pengguna menjadi dokumen berformat **PDF**.
+
+### Security & Administration
+*   **Role-Based Access Control (RBAC):** Portal otentikasi aman yang secara ketat memisahkan akses pengguna (*customer*) dan wewenang **SkyAdmin** (*administrator*).
+*   **Comprehensive SkyAdmin Panel:** Dasbor manajerial yang memudahkan admin mengontrol CRUD (Create, Read, Update, Delete) entitas pengguna, maskapai, mengatur diskon, hingga laporan transaksi komprehensif. Pengelolaan data aman didukung oleh fitur *Soft Deletes*.
+
+###  Premium User Experience (UX/UI)
+*   **Dark-Mode First & Glassmorphism:** Menghadirkan antarmuka berbasis desain premium ala layanan *cloud* Linear/Vercel dengan sentuhan warna interaktif, gradien halus, animasi mikro responsif, serta *floating dock* modern. 
 
 ---
+**Versi:** 1.0.0
+
 
 ## 1. Fitur Utama Backend
 
@@ -57,7 +77,7 @@ Pemetaan akses berdasarkan modul dan peran autentikasi dalam skenario sistem.
 
 | Komponen | Teknologi |
 |---|---|
-| **Framework Backend Core** | Laravel 11.x (PHP 8.2+) |
+| **Framework Backend Core** | Laravel 13 (PHP 8.2+) |
 | **Sistem Basis Data** | MySQL 8.0+ / MariaDB / PostgreSQL (agnostik) |
 | **Frontend Adapter & Layouting** | Laravel Blade Templating Engine |
 | **UI/CSS Framework** | Tailwind CSS v3 (JIT Compiler mode) |
