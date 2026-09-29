@@ -1,4 +1,4 @@
-# SKYTRAVEL - LARAVEL TICKET RESERVATION SYSTEM
+<img width="6515" height="2874" alt="UML-2026-08-29-025820" src="https://github.com/user-attachments/assets/27273287-6157-41ee-98bb-2d33fa20f8bc" /># SKYTRAVEL - LARAVEL TICKET RESERVATION SYSTEM
 #  SkyTravel - Laravel Ticket Reservation System
 
 **SkyTravel** adalah platform reservasi tiket penerbangan *enterprise-grade* yang dibangun menggunakan arsitektur *monolith* modular dengan kerangka kerja **Laravel**. Sistem ini dirancang dengan fokus pada performa tinggi, integritas data, dan pengalaman pengguna memukau bergaya antarmuka SaaS modern.
@@ -240,3 +240,145 @@ Seluruh rute sistem telah dikelompokkan dan dilindungi dengan *Middleware Framew
 - `RESOURCE /admin/transactions` : Sentral pemantauan seluruh transaksi masuk dan proses void massal.
 - `RESOURCE /admin/users` : Kendali dan Manajemen akun pelanggan hingga status pemblokiran.
 - `GET /admin/tickets/verify/{ticket_number}` : Rute privat dimana kamera admin di-scan untuk validasi keaslian E-Ticket saat _boarding_.
+
+
+## 8. Diagram Sistem (System Diagrams)
+
+Bagian ini memuat pemodelan visual arsitektur, aliran data, dan interaksi pengguna pada sistem reservasi tiket **SkyTravel**.
+
+---
+
+### 8.1. Use Case Diagram
+
+Use Case Diagram menggambarkan interaksi antara pengguna (*actor*) dengan fungsi-fungsi utama yang ada di dalam sistem.
+
+![Use Case Diagram SkyTravel]
+<img width="8192" height="2266" alt="UML-2026-08-28-182408" src="https://github.com/user-attachments/assets/b1215e38-fbae-4f79-bc97-7a39c5648184" />
+<img width="2772" height="8192" alt="UML-2026-08-28-182306" src="https://github.com/user-attachments/assets/af3f5c34-0b44-4b99-82a2-8f43042a6d7c" />
+
+
+
+
+
+#### Aktor & Hak Akses
+| Aktor | Deskripsi & Batas Wewenang |
+|---|---|
+| **Guest** | Pengguna anonim. Dapat mencari jadwal penerbangan, memilih kursi visual, mengisi manifesto penumpang, *checkout*, serta mengunduh E-Ticket via sesi. |
+| **Customer** | Pengguna terdaftar. Memiliki seluruh akses Guest ditambah fitur Login/Register dan riwayat pemesanan tiket pribadi. |
+| **Admin** | Pengelola sistem (*SkyAdmin*). Memiliki akses penuh terhadap CRUD jadwal penerbangan, manajemen transaksi, *soft delete recovery*, dan pemindaian QR Code saat *boarding*. |
+
+---
+
+### 8.2. Data Flow Diagram (DFD)
+
+Data Flow Diagram menjelaskan bagaimana data mengalir di dalam sistem, mulai dari masukan (*input*), proses pengolahan, hingga penyimpanan pada basis data (*data store*).
+
+#### A. DFD Level 0 (Context Diagram)
+<img width="6515" height="2874" alt="UML-2026-08-29-025820" src="https://github.com/user-attachments/assets/779ff209-0abc-42e2-8cb6-4372de2b87d6" />
+
+
+Diagram Konteks memperlihatkan batas sistem SkyTravel secara umum beserta entitas luar yang berinteraksi darinya.
+
+![DFD Level 0 Context Diagram] 
+
+
+#### B. DFD Level 1
+
+DFD Level 1 memecah alur bisnis utama menjadi sub-proses terperinci dan menunjukkan relasi langsung ke tabel *database*.
+
+![DFD Level 1 Diagram]
+
+#### Pemetaan Data Store (Tabel Database)
+*   **`d1_users`**: Penyimpanan data akun pengguna, kredensial, dan peranan (*role*).
+*   **`d2_schedules`**: Penyimpanan data master jadwal penerbangan, maskapai, rute, dan harga.
+*   **`d3_reservations`**: Penyimpanan transaksi utama, kode pemesanan, dan status transaksi (`TransactionStatus`).
+*   **`d4_passengers`**: Penyimpanan rincian manifesto penumpang, nomor identitas (KTP/Paspor), dan pemetaan kursi (`seat_number`).
+*   **`d5_options`**: Penyimpanan data layanan tambahan (*add-ons*) seperti makanan dan ekstra bagasi.
+
+---
+
+### 8.3. Activity Diagram
+
+Activity Diagram menggambarkan alur kerja (*workflow*) langkah demi langkah pada proses bisnis utama di dalam aplikasi.
+<img width="5725" height="7943" alt="UML-2026-08-29-034957" src="https://github.com/user-attachments/assets/de9fbd4d-c1b9-4217-a39a-d40490e2c41d" />
+
+
+#### Alur Kerja (Workflow):
+1. **Pencarian & Pemilihan**: Penumpang memasukkan kriteria pencarian, memilih penerbangan, mengisi data penumpang, lalu memilih nomor kursi dan mengajukan reservasi[cite: 1, 7].
+2. **Pencegahan Double-Booking & Penguncian Kursi**: 
+   * Sistem memeriksa ketersediaan kursi di basis data[cite: 1, 7].
+   * Jika **Kursi Tidak Tersedia**, status pemesanan diubah menjadi `Cancelled`, kunci kursi dibuka (*unlock*), dan proses dibatalkan[cite: 1, 7].
+   * Jika **Kursi Tersedia**, sistem menyimpan status pemesanan sebagai `Pending`, mengunci kursi (*lock*), lalu menggenerasi *payment token* dan menampilkan tagihan[cite: 1, 7].
+3. **Pembayaran**: Penumpang melakukan transfer pembayaran[cite: 1, 7].
+4. **Verifikasi Webhook**:
+   * *Payment Gateway* melakukan verifikasi pembayaran[cite: 1, 7].
+   * **Jika Gagal/Expired**: *Payment Gateway* mengirimkan *webhook callback* `Failed/Expired`, lalu sistem memperbarui status menjadi `Cancelled` dan meng-unlock kursi[cite: 1, 7].
+   * **Jika Valid/Sukses**: *Payment Gateway* mengirimkan *webhook callback* `Success`, sistem memperbarui status transaksi menjadi `Paid`, menggenerasi berkas E-Ticket PDF, dan penumpang dapat mengunduhnya[cite: 1, 7].
+
+---
+
+### 8.4. Sequence Diagram (Proses Booking & Webhook Pembayaran)
+
+Sequence Diagram memperlihatkan urutan pertukaran pesan antar komponen teknis (*Frontend*, *BookingController*, *Database*, dan *Payment Gateway*) secara kronologis[cite: 10].
+
+![Sequence Diagram SkyTravel]
+<img width="8192" height="4029" alt="UML-2026-08-29-033923" src="https://github.com/user-attachments/assets/a8174819-021a-43f4-8d44-3e68e171e668" />
+
+
+
+
+#### Tahapan Interaksi Komponen:
+1. **Pilihan User**: Penumpang memilih jadwal penerbangan dan kursi melalui *Frontend (Blade/Inertia)*[cite: 10].
+2. **Submisi Pesanan**: *Frontend* mengirimkan HTTP POST `/booking` berisi data pesanan dan kursi ke `BookingController`[cite: 10].
+3. **Simpan Pesanan**: `BookingController` melakukan `INSERT` data ke tabel `bookings` & `passengers` dengan status awal `Pending` pada database PostgreSQL[cite: 10].
+4. **Respon Database**: PostgreSQL mengembalikan `Booking ID` ke controller[cite: 10].
+5. **Request Payment Token**: `BookingController` memanggil API *Payment Gateway* untuk membuat transaksi dan meminta token pembayaran[cite: 10].
+6. **Return Token**: *Payment Gateway* mengembalikan `Payment URL / Token`[cite: 10].
+7. **Respon JSON**: `BookingController` mengirimkan respon JSON (*Token / Snap URL*) ke *Frontend*[cite: 10].
+8. **Instruksi Pembayaran**: *Frontend* menampilkan *pop-up* instruksi pembayaran kepada Penumpang[cite: 10].
+9. **Eksekusi Bayar**: Penumpang menyelesaikan pembayaran melalui kanal Virtual Account / QRIS[cite: 10].
+10. **Webhook Notification**: *Payment Gateway* secara asinkron mengirimkan permintaan POST `/api/webhook/payment` (Callback) ke `BookingController`[cite: 10].
+11. **Update Status Paid**: `BookingController` menjalankan perintah SQL `UPDATE bookings SET status = 'Paid'` ke database PostgreSQL[cite: 10].
+12. **Konfirmasi DB**: Database mengembalikan status `Update Success`[cite: 10].
+13. **HTTP Acknowledgement**: `BookingController` merespon *Payment Gateway* dengan `HTTP 200 OK` menandakan *webhook* sukses diterima dan diproses[cite: 10].
+
+
+
+#### A. Alur Pemesanan Tiket & Pencegahan Double-Booking
+
+Diagram ini menjelaskan alur pemilihan kursi realtime hingga proses penyimpanan data menggunakan mekanisme **Pessimistic Locking** (`lockForUpdate()`) di level *database* untuk mencegah *race condition*.
+
+
+1. **Pencarian**: Pengguna memasukkan lokasi asal, tujuan, dan tanggal keberangkatan.
+2. **Pemilihan Kursi**: Sistem menampilkan denah kursi pesawat secara dinamis via *AJAX Polling*.
+3. **Penyimpanan Safe Transaction**: 
+   * Backend menginisiasi `DB::transaction()`.
+   * Melakukan penguncian baris jadwal (`lockForUpdate()`).
+   * Mengirim respon *Rollback* jika kursi mendadak terisi oleh pemesan lain.
+   * Melakukan *Commit* dan penerbitan kode reservasi jika kursi tersedia.
+
+---
+
+#### B. Alur Generasi E-Ticket PDF & QR Code
+
+Diagram ini menjelaskan proses penerbitan dokumen E-Ticket secara instan (*on-the-fly*) tanpa membebani penyimpanan server.
+
+
+1. Pengguna menekan tombol **Download E-Ticket**.
+2. Sistem memverifikasi hak akses (Sesi/Auth).
+3. Backend menyusun URL enkripsi dan menggenerasi **QR Code**.
+4. Engine `barryvdh/laravel-dompdf` mereksplorasi file Blade HTML dan mengubahnya menjadi berkas **PDF**.
+5. PDF dikirimkan langsung ke browser pengguna sebagai *file download stream*.
+
+---
+
+#### C. Alur Verifikasi Tiket & Boarding (Admin Panel)
+
+Diagram ini menjelaskan alur validasi keaslian tiket di bandara oleh petugas SkyAdmin menggunakan pemindai QR Code.
+
+1. Admin membuka fitur *Scan QR Code* pada antarmuka SkyAdmin.
+2. Kamera memindai kode QR yang tertera pada E-Ticket penumpang.
+3. Sistem mendekripsi parameter URL dan mencocokkan nomor tiket ke basis data.
+4. Tampilan sistem memberikan respon visual:
+   * **Hijau (Valid)**: Tiket ditemukan, status transaksi `SUCCESS`, dan data penumpang cocok.
+   * **Merah (Tidak Valid)**: Tiket palsu, tidak ditemukan, atau status transaksi di-`VOID`/`EXPIRED`.
