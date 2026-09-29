@@ -6,7 +6,7 @@ Ikuti petunjuk/standar berikut sebelum Anda melakukan _Pull Request_ (PR).
 
 ---
 
-## 🌳 Branching & Commit Standards
+##  Branching & Commit Standards
 
 Repositori ini menerapkan kaidah penamaan *Branching* dan *Committing* global pada industri (Git Flow + Conventional Commits).
 
@@ -30,7 +30,7 @@ Gunakan tag awalan di setiap pesan commit yang terbuat:
 
 ---
 
-## 🛠️ Dual-Workflow PR Guide
+##  Dual-Workflow PR Guide
 
 ### Metode CLI (Terminal)
 1. Lakukan Forking pada repositori ini ke dalam akun Anda.
@@ -49,7 +49,7 @@ Gunakan tag awalan di setiap pesan commit yang terbuat:
 
 ---
 
-## ✅ Pre-PR Checklist
+##  Pre-PR Checklist
 Syarat wajib yang harus Anda ceklis pada Pull Request sebelum di validasi dan dimerger oleh tim maintainer:
 - [ ] Baris program bebas *Error* / Fatal Exceptions di ekosistem Local.
 - [ ] Pemberian komentar terstruktur (_DocBlocks / Inline_) dilampirkan bagi logat logika kode yang rumit atau fungsional API utama.
