@@ -1,4 +1,4 @@
-<img width="6515" height="2874" alt="UML-2026-08-29-025820" src="https://github.com/user-attachments/assets/27273287-6157-41ee-98bb-2d33fa20f8bc" /># SKYTRAVEL - LARAVEL TICKET RESERVATION SYSTEM
+# SKYTRAVEL - LARAVEL TICKET RESERVATION SYSTEM
 #  SkyTravel - Laravel Ticket Reservation System
 
 **SkyTravel** adalah platform reservasi tiket penerbangan *enterprise-grade* yang dibangun menggunakan arsitektur *monolith* modular dengan kerangka kerja **Laravel**. Sistem ini dirancang dengan fokus pada performa tinggi, integritas data, dan pengalaman pengguna memukau bergaya antarmuka SaaS modern.
@@ -382,3 +382,65 @@ Diagram ini menjelaskan alur validasi keaslian tiket di bandara oleh petugas Sky
 4. Tampilan sistem memberikan respon visual:
    * **Hijau (Valid)**: Tiket ditemukan, status transaksi `SUCCESS`, dan data penumpang cocok.
    * **Merah (Tidak Valid)**: Tiket palsu, tidak ditemukan, atau status transaksi di-`VOID`/`EXPIRED`.
+
+
+---
+
+---
+
+## 📸 Tangkapan Layar Aplikasi (Preview UI)
+
+Berikut adalah gambaran antarmuka dan alur visual dari sistem **SkyTravel**:
+
+### A. Sisi Pengguna (Public & Customer)
+
+#### 1. Beranda / Landing Page Utama (Hero Section)
+![Landing Page Utama]
+<img width="1920" height="933" alt="Screenshot (970)" src="https://github.com/user-attachments/assets/463acbc0-8a06-4ea7-9973-3dc851c664f4" />
+
+(docs/screenshots/01-landing-page-main.png)
+
+---
+
+| 2. Pencarian & Filter Penerbangan | 3. Peta Pilih Kursi Visual (Alpine.js) |
+|---|---|
+| ![Pencarian Jadwal](docs/screenshots/02-flight-search.png) 
+<img width="1920" height="928" alt="Screenshot (972)" src="https://github.com/user-attachments/assets/ea91027e-4e0d-43c4-a25c-76060ab8f795" />
+
+
+| ![Seat Selection](docs/screenshots/03-seat-selection.png) |
+
+<img width="1920" height="928" alt="Screenshot (972)" src="https://github.com/user-attachments/assets/ce746679-6de4-41aa-9d6b-7e73826d9766" />
+
+
+| 4. Ringkasan & Form Pemesanan | 5. Hasil Generate E-Ticket PDF & QR |
+|---|---|
+| ![Checkout](docs/screenshots/04-checkout.png) 
+<img width="1909" height="945" alt="2026-09-29_15-20" src="https://github.com/user-attachments/assets/3b45c935-b675-4d5f-83df-a740cecac316" />
+
+
+| ![E-Ticket PDF](docs/screenshots/05-eticket-pdf.png) |
+
+<img width="1920" height="912" alt="Screenshot (961)" src="https://github.com/user-attachments/assets/dbc9460f-5684-4606-9435-b99a035d8934" />
+
+
+---
+
+### B. Sisi Administrator (SkyAdmin Panel)
+
+| 1. Admin Dashboard & Analitik |
+|---|---|
+| ![Admin Dashboard](docs/screenshots/06-admin-dashboard.png
+<img width="1918" height="941" alt="2026-09-29_15-26_3" src="https://github.com/user-attachments/assets/de0e465e-c290-4224-9876-4e6b3e9e0156" />
+<img width="1919" height="944" alt="2026-09-29_15-26_2" src="https://github.com/user-attachments/assets/d342939e-6163-40c2-be0d-b7c31856fb11" />
+<img width="1915" height="949" alt="2026-09-29_15-26_1" src="https://github.com/user-attachments/assets/0d06fdfb-ffb8-489f-a1be-1b9574f9905d" />
+<img width="1905" height="938" alt="2026-09-29_15-26" src="https://github.com/user-attachments/assets/eae8cd92-0fd2-4fe1-95a7-0c784806b68b" />
+<img width="1905" height="935" alt="2026-09-29_15-25_1" src="https://github.com/user-attachments/assets/ec16ff66-c970-4505-8aa3-71297b0d9c8b" />
+<img width="1917" height="941" alt="2026-09-29_15-25" src="https://github.com/user-attachments/assets/778dccc1-4706-4ed0-9a95-666c28e997a2" />
+<img width="1919" height="939" alt="2026-09-29_15-24_1" src="https://github.com/user-attachments/assets/14e2dfe7-10e4-4b1c-9490-1200435893dc" />
+
+
+
+
+
+---
